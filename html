@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Munich Trip 2026 – Information for Parents</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1a2e;--cream:#f5f0e8;--gold:#c9a84c;--blue:#2c5282;--blue-light:#ebf0f8;--red:#c0392b;--green:#27ae60;--border:#d4c9b0;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif;font-weight:300;line-height:1.6;}
+.view-toggle{background:var(--ink);padding:0.6rem 4rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;}
+.toggle-btn{padding:0.35rem 1.1rem;border-radius:20px;font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;border:1px solid rgba(201,168,76,0.4);background:transparent;color:rgba(245,240,232,0.6);font-family:'DM Sans',sans-serif;transition:all 0.2s;}
+.toggle-btn.active{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:500;}
+.toggle-label{font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(245,240,232,0.35);margin-left:auto;}
+.pw-overlay{display:none;position:fixed;inset:0;background:rgba(10,10,20,0.85);z-index:1000;align-items:center;justify-content:center;}
+.pw-overlay.show{display:flex;}
+.pw-box{background:var(--cream);padding:2.5rem 3rem;width:360px;border-top:4px solid var(--gold);}
+.pw-box h3{font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:0.3rem;}
+.pw-box p{font-size:0.8rem;color:#666;margin-bottom:1.5rem;}
+.pw-box input{width:100%;padding:0.65rem 1rem;border:1px solid var(--border);font-family:'DM Sans',sans-serif;font-size:0.9rem;background:white;margin-bottom:0.8rem;outline:none;}
+.pw-box input:focus{border-color:var(--gold);}
+.pw-buttons{display:flex;gap:0.8rem;}
+.pw-submit{background:var(--ink);color:var(--cream);border:none;padding:0.6rem 1.5rem;font-family:'DM Sans',sans-serif;font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;flex:1;}
+.pw-cancel{background:transparent;color:#888;border:1px solid var(--border);padding:0.6rem 1rem;font-family:'DM Sans',sans-serif;font-size:0.8rem;cursor:pointer;}
+.pw-error{color:var(--red);font-size:0.78rem;display:none;margin-bottom:0.5rem;}
+#view-parent{display:block;}#view-teacher{display:none;}
+.teacher-badge{background:var(--gold);color:var(--ink);font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;padding:0.2rem 0.7rem;font-weight:500;vertical-align:middle;margin-left:0.5rem;}
+header{background:var(--ink);color:var(--cream);padding:3rem 4rem 2.5rem;position:relative;overflow:hidden;}
+header::before{content:'';position:absolute;top:-40px;right:-40px;width:300px;height:300px;border:60px solid rgba(201,168,76,0.15);border-radius:50%;}
+header::after{content:'';position:absolute;bottom:-60px;left:30%;width:200px;height:200px;border:40px solid rgba(201,168,76,0.08);border-radius:50%;}
+.header-label{font-size:0.7rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:0.5rem;}
+header h1{font-family:'Playfair Display',serif;font-size:3rem;font-weight:900;line-height:1.1;margin-bottom:0.3rem;}
+header h1 span{color:var(--gold);}
+.header-sub{font-size:0.85rem;color:rgba(245,240,232,0.6);letter-spacing:0.05em;}
+.header-meta{display:flex;gap:2.5rem;margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(201,168,76,0.3);position:relative;z-index:1;flex-wrap:wrap;}
+.meta-label{font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:0.2rem;}
+.meta-value{font-size:0.9rem;color:var(--cream);}
+.flight-banner{background:var(--blue);color:white;padding:1.5rem 4rem;display:flex;align-items:center;gap:3rem;font-size:0.85rem;flex-wrap:wrap;}
+.flight-item{display:flex;align-items:center;gap:1.5rem;}
+.flight-badge{font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;background:rgba(255,255,255,0.15);padding:0.2rem 0.6rem;border-radius:2px;}
+.flight-route{display:flex;align-items:center;gap:0.8rem;}
+.flight-city{font-weight:500;}.flight-time{color:rgba(255,255,255,0.7);font-size:0.8rem;}
+.flight-arrow{color:var(--gold);font-size:1rem;}
+.flight-divider{width:1px;height:30px;background:rgba(255,255,255,0.2);}
+.flight-ref{margin-left:auto;font-size:0.75rem;color:rgba(255,255,255,0.6);}
+.flight-ref span{color:var(--gold);font-weight:500;}
+main{max-width:960px;margin:0 auto;padding:3rem 4rem;}
+.section-title{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--ink);margin-bottom:1.5rem;padding-bottom:0.5rem;border-bottom:2px solid var(--gold);display:flex;align-items:baseline;gap:0.8rem;}
+.section-title .num{font-size:0.7rem;letter-spacing:0.2em;color:var(--gold);font-family:'DM Sans',sans-serif;text-transform:uppercase;}
+.accom-box{background:white;border:1px solid var(--border);border-left:4px solid var(--blue);padding:1.5rem 2rem;margin-bottom:3rem;display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.5rem;}
+.accom-field label{display:block;font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:0.3rem;}
+.accom-field p{font-size:0.9rem;font-weight:500;}
+.accom-field p.small{font-size:0.8rem;font-weight:300;color:#555;}
+.day-block{margin-bottom:2.5rem;}
+.day-header{display:flex;align-items:center;gap:1rem;margin-bottom:1rem;}
+.day-pill{background:var(--ink);color:var(--cream);font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;padding:0.3rem 0.8rem;white-space:nowrap;}
+.day-date{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--ink);}
+.day-line{flex:1;height:1px;background:var(--border);}
+.event{display:grid;grid-template-columns:80px 1fr;gap:1rem;padding:0.8rem 0;border-bottom:1px solid rgba(212,201,176,0.4);}
+.event:last-child{border-bottom:none;}
+.event-time{font-size:0.8rem;color:var(--blue);font-weight:500;padding-top:0.1rem;white-space:nowrap;}
+.event-title{font-weight:500;font-size:0.95rem;margin-bottom:0.15rem;}
+.event-detail{font-size:0.8rem;color:#666;line-height:1.5;}
+.tag{display:inline-block;font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;padding:0.15rem 0.5rem;border-radius:2px;margin-right:0.4rem;vertical-align:middle;}
+.tag-flight{background:#ebf0f8;color:var(--blue);}
+.tag-hotel{background:#fef9ec;color:#7a5c00;border:1px solid #e8d98a;}
+.tag-tour{background:#f0f7f0;color:#2d6a2d;}
+.tag-museum{background:#f5f0f8;color:#5b3882;}
+.tag-lesson{background:#fdf0f0;color:#8b2020;}
+.tag-free{background:#f0f0f0;color:#555;}
+.costs-table{width:100%;border-collapse:collapse;font-size:0.85rem;margin-bottom:0.5rem;}
+.costs-table th{background:var(--ink);color:var(--cream);text-align:left;padding:0.6rem 1rem;font-weight:400;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;}
+.costs-table td{padding:0.6rem 1rem;border-bottom:1px solid var(--border);}
+.costs-table tr:nth-child(even) td{background:rgba(245,240,232,0.5);}
+.costs-table td:last-child{text-align:right;}
+.contacts-table{width:100%;border-collapse:collapse;font-size:0.82rem;margin-bottom:2rem;}
+.contacts-table th{background:#1a1a2e;color:var(--cream);text-align:left;padding:0.55rem 0.9rem;font-weight:400;font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;}
+.contacts-table td{padding:0.55rem 0.9rem;border-bottom:1px solid var(--border);vertical-align:top;}
+.contacts-table .student-row td{background:#f0ece4;font-weight:500;border-top:2px solid var(--border);}
+.contacts-table .contact-row td{background:white;}
+.passport-ok{color:var(--green);font-weight:500;}
+.passport-exp{color:var(--red);font-weight:600;}
+.notes-box{background:var(--blue-light);border-left:3px solid var(--blue);padding:1rem 1.5rem;margin-bottom:1rem;font-size:0.82rem;line-height:1.7;}
+.notes-box strong{color:var(--blue);}
+.alert-box{background:#fef0f0;border-left:4px solid var(--red);padding:1rem 1.5rem;margin-bottom:1rem;font-size:0.82rem;line-height:1.7;}
+.alert-box strong{color:var(--red);}
+/* Parent view */
+.parent-hero{background:linear-gradient(135deg,#1a1a2e 0%,#2c5282 60%,#1a3a5c 100%);color:white;padding:4rem 4rem 3rem;position:relative;overflow:hidden;}
+.parent-hero::before{content:'🏰';position:absolute;right:4rem;top:50%;transform:translateY(-50%);font-size:8rem;opacity:0.07;}
+.parent-hero h1{font-family:'Playfair Display',serif;font-size:2.6rem;font-weight:900;margin-bottom:0.5rem;}
+.parent-hero h1 em{font-style:normal;color:var(--gold);}
+.parent-hero .sub{font-size:1rem;color:rgba(255,255,255,0.75);max-width:520px;line-height:1.7;margin-bottom:1.5rem;}
+.parent-pill-row{display:flex;gap:1rem;flex-wrap:wrap;}
+.parent-pill{background:rgba(255,255,255,0.12);border:1px solid rgba(201,168,76,0.35);padding:0.4rem 1rem;border-radius:20px;font-size:0.78rem;color:rgba(255,255,255,0.85);}
+.parent-pill strong{color:var(--gold);}
+.parent-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:2.5rem;}
+.parent-card{background:white;border:1px solid var(--border);padding:1.5rem;border-top:3px solid var(--gold);}
+.parent-card h3{font-family:'Playfair Display',serif;font-size:1.05rem;margin-bottom:0.8rem;color:var(--ink);}
+.parent-card ul{list-style:none;}
+.parent-card ul li{padding:0.3rem 0;font-size:0.85rem;border-bottom:1px solid rgba(212,201,176,0.3);display:flex;gap:0.6rem;}
+.parent-card ul li:last-child{border-bottom:none;}
+.parent-card ul li::before{content:'→';color:var(--gold);flex-shrink:0;}
+.parent-day{margin-bottom:2rem;}
+.parent-day-header{background:var(--ink);color:var(--cream);padding:0.7rem 1.2rem;display:flex;align-items:center;gap:1rem;margin-bottom:1rem;}
+.pday{font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);}
+.pdate{font-family:'Playfair Display',serif;font-size:1rem;}
+.parent-event{display:flex;gap:1rem;padding:0.65rem 0;border-bottom:1px solid rgba(212,201,176,0.35);font-size:0.85rem;align-items:flex-start;}
+.parent-event:last-child{border-bottom:none;}
+.pet{color:var(--blue);font-weight:500;width:70px;flex-shrink:0;font-size:0.8rem;}
+.pei strong{display:block;font-weight:500;margin-bottom:0.1rem;}
+.pei span{color:#666;font-size:0.78rem;}
+footer{margin-top:4rem;padding:1.5rem 4rem;background:var(--ink);color:rgba(245,240,232,0.5);font-size:0.75rem;text-align:center;letter-spacing:0.05em;}
+</style>
+</head>
+<body>
+
+<div class="parent-hero">
+  <p style="font-size:0.7rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:0.5rem;">Marlborough College · German Department</p>
+  <h1>Munich <em>2026</em></h1>
+  <p class="sub">An immersive language and cultural trip to Bavaria — combining classroom learning with guided history tours, world-class museums, and unforgettable Bavarian experiences.</p>
+  <div class="parent-pill-row">
+    <div class="parent-pill">📅 <strong>27–30 March 2026</strong></div>
+    <div class="parent-pill">✈️ <strong>British Airways</strong> · Heathrow ↔ Munich</div>
+    <div class="parent-pill">🏨 <strong>a&o München Laim</strong></div>
+    <div class="parent-pill">👥 <strong>8 students · 2 teachers</strong></div>
+  </div>
+</div>
+
+<div class="flight-banner">
+  <div class="flight-item">
+    <span class="flight-badge">BA0948 · Outbound</span>
+    <div class="flight-route">
+      <div><div class="flight-city">London Heathrow T5</div><div class="flight-time">Fri 27 Mar · 11:10</div></div>
+      <span class="flight-arrow">→</span>
+      <div><div class="flight-city">Munich T1</div><div class="flight-time">Fri 27 Mar · 14:10</div></div>
+    </div>
+  </div>
+  <div class="flight-divider"></div>
+  <div class="flight-item">
+    <span class="flight-badge">BA0939 · Return</span>
+    <div class="flight-route">
+      <div><div class="flight-city">Munich T1</div><div class="flight-time">Mon 30 Mar · 20:50</div></div>
+      <span class="flight-arrow">→</span>
+      <div><div class="flight-city">London Heathrow T5</div><div class="flight-time">Mon 30 Mar · 21:45</div></div>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="section-title"><span class="num">01</span> Trip at a Glance</div>
+  <div class="parent-grid">
+    <div class="parent-card">
+      <h3>🏨 Where We're Staying</h3>
+      <ul>
+        <li>a&o München Laim hostel, Munich</li>
+        <li>3 nights: Friday 27 – Monday 30 March</li>
+        <li>All rooms with en-suite shower/WC</li>
+        <li>Breakfast and lunch included daily</li>
+      </ul>
+    </div>
+    <div class="parent-card">
+      <h3>✈️ Travel Details</h3>
+      <ul>
+        <li><strong>Most students:</strong> Minibus from Marlborough College Parade Ground — departure time to be confirmed</li>
+        <li><strong>Some students:</strong> Meet at Heathrow Terminal 5, Section E by <strong>08:45</strong></li>
+        <li>Depart London 11:10 → Arrive Munich 14:10</li>
+        <li>Return: depart Munich 20:50 → land London 21:45</li>
+      </ul>
+    </div>
+    <div class="parent-card">
+      <h3>📚 Academic Programme</h3>
+      <ul>
+        <li>German lessons, Sat &amp; Sun 08:30–12:00</li>
+        <li>Exclusive NS History guided tour (English)</li>
+        <li>Cultural and linguistic immersion throughout</li>
+      </ul>
+    </div>
+    <div class="parent-card">
+      <h3>🎯 Cultural Highlights</h3>
+      <ul>
+        <li>Tierpark Hellabrunn — exclusive evening zoo tour</li>
+        <li>Lenbachhaus Museum — Blue Rider collection</li>
+        <li>BMW Welt — iconic exhibition centre</li>
+        <li>Deutsches Museum — world's largest science museum</li>
+        <li>Dinner at the historic Hofbräuhaus (est. 1589)</li>
+        <li>3D Neongolf black-light mini golf evening</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-title"><span class="num">02</span> Full Itinerary</div>
+
+  <div class="parent-day">
+    <div class="parent-day-header"><span class="pday">Day 1</span><span class="pdate">Friday, 27 March</span></div>
+    <div class="parent-event"><div class="pet">06:45</div><div class="pei"><strong>🚌 Coach departs Marlborough College</strong><span>Parade Ground · <em>Note: only some students travelling from school — others meeting directly at Heathrow</em></span></div></div>
+    <div class="parent-event"><div class="pet">08:45</div><div class="pei"><strong>Meet at Heathrow Terminal 5 — Section E</strong><span>Group check-in together · we will go through security as a group · please arrive promptly</span></div></div>
+    <div class="parent-event"><div class="pet">11:10</div><div class="pei"><strong>✈️ Depart London (BA0948)</strong><span>British Airways · Terminal 5</span></div></div>
+    <div class="parent-event"><div class="pet">14:10</div><div class="pei"><strong>Arrive Munich Airport Terminal 1</strong><span>Transfer to hostel · check-in from 15:00</span></div></div>
+    <div class="parent-event"><div class="pet">Afternoon</div><div class="pei"><strong>🏙️ Altstadt Walking Tour</strong><span>Marienplatz, Frauenkirche, Viktualienmarkt</span></div></div>
+    <div class="parent-event"><div class="pet">Evening</div><div class="pei"><strong>🍺 Dinner at Hofbräuhaus München</strong><span>Traditional Bavarian dinner · live brass band · est. 1589 · Platzl 9</span></div></div>
+    <div class="parent-event"><div class="pet">Late</div><div class="pei"><strong>🌈 3D Neongolf — Schwarzlicht Minigolf</strong><span>Black-light UV mini golf · group activity</span></div></div>
+  </div>
+
+  <div class="parent-day">
+    <div class="parent-day-header"><span class="pday">Day 2</span><span class="pdate">Saturday, 28 March</span></div>
+    <div class="parent-event"><div class="pet">08:30</div><div class="pei"><strong>📚 German Lessons (08:30–12:00)</strong><span>Conference room at the hostel</span></div></div>
+    <div class="parent-event"><div class="pet">Afternoon</div><div class="pei"><strong>🏙️ Altstadt Walking Tour</strong><span>Further exploration of Munich city centre</span></div></div>
+    <div class="parent-event"><div class="pet">18:00</div><div class="pei"><strong>🦁 Tierpark Hellabrunn — Private Zoo Tour</strong><span>90-min exclusive guided tour in English · Entry from €8–15 per person</span></div></div>
+  </div>
+
+  <div class="parent-day">
+    <div class="parent-day-header"><span class="pday">Day 3</span><span class="pdate">Sunday, 29 March</span></div>
+    <div class="parent-event"><div class="pet">08:30</div><div class="pei"><strong>📚 German Lessons (08:30–12:00)</strong><span>Conference room at the hostel</span></div></div>
+    <div class="parent-event"><div class="pet">14:00</div><div class="pei"><strong>🏛️ NS History Walking Tour — Königsplatz</strong><span>Private English-language guided tour on National Socialism</span></div></div>
+    <div class="parent-event"><div class="pet">Late aft.</div><div class="pei"><strong>🎨 Lenbachhaus Museum</strong><span>Blue Rider collection · Kandinsky, Marc · Luisenstraße 33</span></div></div>
+    <div class="parent-event"><div class="pet">Evening</div><div class="pei"><strong>🚗 BMW Welt</strong><span>Iconic BMW exhibition space · Free entry · Am Olympiapark 2</span></div></div>
+  </div>
+
+  <div class="parent-day">
+    <div class="parent-day-header"><span class="pday">Day 4</span><span class="pdate">Monday, 30 March</span></div>
+    <div class="parent-event"><div class="pet">By 11:00</div><div class="pei"><strong>🏨 Check-out</strong><span>Luggage storage available at reception</span></div></div>
+    <div class="parent-event"><div class="pet">Day</div><div class="pei"><strong>🔬 Deutsches Museum</strong><span>World's largest science &amp; technology museum · Centenary year 2026 · Museumsinsel 1</span></div></div>
+    <div class="parent-event"><div class="pet">Afternoon</div><div class="pei"><strong>🛍️ Free Time in Altstadt</strong><span>Shopping, cafés, final sightseeing</span></div></div>
+    <div class="parent-event"><div class="pet">20:50</div><div class="pei"><strong>✈️ Depart Munich (BA0939)</strong><span>Terminal 1 · Arrive Heathrow T5 at 21:45</span></div></div>
+  </div>
+
+  <div class="section-title"><span class="num">03</span> Practical Information for Parents</div>
+  <div class="notes-box"><strong>Travel to Airport (Friday 27 Mar):</strong> A school coach departs <strong>Marlborough College Parade Ground at 06:45</strong>. Some students may be travelling independently and meeting the group at Heathrow — please confirm your travel arrangements with Mrs Rainer. The group will meet at <strong>Terminal 5, Section E at 08:45</strong> for group check-in. We will go through security together. Please ensure your child arrives by 08:45.</div>
+  <div class="notes-box"><strong>Collection (Monday 30 Mar):</strong> The return flight lands at Heathrow T5 at 21:45. Please collect from the arrivals hall — estimated collection time 22:30–23:00. Please monitor the BA flight tracker for any delays.</div>
+  <div class="notes-box"><strong>Food &amp; Pocket Money:</strong> All main meals (breakfast, lunch, dinner) are <strong>included</strong> throughout the trip. Students will need spending money for <strong>extra snacks, drinks, souvenirs and personal shopping</strong>. Museum entries for students are included or very low cost. We suggest bringing €50–80 for personal spending over the 4 days.</div>
+  <div class="notes-box"><strong>What to Pack:</strong> March in Munich: expect 2–12°C. Pack layers, a waterproof jacket, and comfortable walking shoes. The trip involves significant walking daily.<br><br><strong>For lessons:</strong> Students will be issued a <strong>school Surface tablet and charger</strong> before departure — please ensure these are packed and brought each day. These are school equipment and must be returned in good condition.</div>
+  <div class="notes-box"><strong>Baggage Allowance (British Airways Group Fare):</strong> Each student is allowed:
+  <ul style="margin:0.4rem 0 0 1.2rem;font-size:0.82rem;line-height:1.8;">
+    <li><strong>1 checked bag (hold luggage)</strong> — max 23 kg · max size 90 × 75 × 43 cm (including handles &amp; wheels)</li>
+    <li><strong>1 cabin bag (overhead locker)</strong> — max 23 kg · max size 56 × 45 × 25 cm (including handles &amp; wheels)</li>
+    <li><strong>1 small personal item</strong> (handbag/laptop bag, under the seat in front) — max size 40 × 30 × 15 cm</li>
+  </ul>
+  <span style="display:block;margin-top:0.5rem;">Bags exceeding limits may incur charges at the airport. All sharp objects must go in the hold; spare lithium batteries and power banks must go in cabin luggage.</span></div>
+  <div class="notes-box"><strong>Contact During the Trip:</strong> For urgent matters during the trip, please contact the trip lead directly: <strong>Mrs Tina Rainer — 07766 464 531</strong>. Hostel main number: +49 (0)30 80947 5110.</div>
+</main>
+<footer style="margin-top:4rem;padding:1.5rem 4rem;background:var(--ink);color:rgba(245,240,232,0.5);font-size:0.75rem;text-align:center;letter-spacing:0.05em;">
+  Marlborough College · Munich Trip 2026 · Parent &amp; Student Information
+</footer>
+</body>
+</html>
